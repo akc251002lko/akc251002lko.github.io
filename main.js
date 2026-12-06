@@ -80,18 +80,6 @@ var countObserver = new IntersectionObserver(function (entries) {
 }, { threshold: 0.5 });
 document.querySelectorAll('.count').forEach(function (el) { countObserver.observe(el); });
 
-// Skill bars
-var barObserver = new IntersectionObserver(function (entries) {
-  entries.forEach(function (entry) {
-    if (entry.isIntersecting) {
-      var fill = entry.target;
-      fill.style.width = fill.getAttribute('data-level') + '%';
-      barObserver.unobserve(fill);
-    }
-  });
-}, { threshold: 0.4 });
-document.querySelectorAll('.bar-fill').forEach(function (el) { barObserver.observe(el); });
-
 // Navbar state, scroll progress, back-to-top
 var nav = document.getElementById('topnav');
 var progress = document.getElementById('scrollProgress');
