@@ -117,7 +117,7 @@ if (toTop) {
 }
 
 // Active nav link per section
-var sectionIds = ['home', 'about', 'skills', 'work', 'process', 'education', 'contact'];
+var sectionIds = ['home', 'about', 'skills', 'process', 'education', 'contact'];
 var navLinks = document.querySelectorAll('.nav-link');
 var sectionObserver = new IntersectionObserver(function (entries) {
   entries.forEach(function (entry) {
@@ -150,53 +150,8 @@ if (navToggle && navLinksBox) {
   });
 }
 
-// Pointer-only enhancements (mouse / trackpad)
-var finePointer = window.matchMedia('(pointer: fine)').matches;
-
-if (finePointer) {
-  // Custom cursor with a trailing ring
-  var dot = document.getElementById('cursorDot');
-  var ring = document.getElementById('cursorRing');
-  var mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
-  document.addEventListener('mousemove', function (e) {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    if (dot) dot.style.transform = 'translate(' + (mouseX - 3.5) + 'px,' + (mouseY - 3.5) + 'px)';
-  });
-  (function ringLoop() {
-    ringX += (mouseX - ringX) * 0.16;
-    ringY += (mouseY - ringY) * 0.16;
-    if (ring) ring.style.transform = 'translate(' + (ringX - 18) + 'px,' + (ringY - 18) + 'px)';
-    requestAnimationFrame(ringLoop);
-  })();
-
-  // Magnetic buttons
-  document.querySelectorAll('.btn-primary, .btn-nav').forEach(function (btn) {
-    btn.addEventListener('mousemove', function (e) {
-      var rect = btn.getBoundingClientRect();
-      var x = e.clientX - rect.left - rect.width / 2;
-      var y = e.clientY - rect.top - rect.height / 2;
-      btn.style.transform = 'translate(' + x * 0.18 + 'px,' + y * 0.28 + 'px)';
-    });
-    btn.addEventListener('mouseleave', function () {
-      btn.style.transform = '';
-    });
-  });
-
-  // 3D tilt on work cards and the photo frame
-  document.querySelectorAll('.work-card, .photo-frame').forEach(function (card) {
-    card.addEventListener('mousemove', function (e) {
-      var rect = card.getBoundingClientRect();
-      var px = (e.clientX - rect.left) / rect.width - 0.5;
-      var py = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = 'perspective(900px) rotateY(' + px * 7 + 'deg) rotateX(' + (-py * 7) + 'deg)';
-    });
-    card.addEventListener('mouseleave', function () {
-      card.style.transform = '';
-    });
-  });
-
-  // Spotlight glow that follows the pointer on cards
+// Spotlight glow that follows the pointer on cards (mouse / trackpad only)
+if (window.matchMedia('(pointer: fine)').matches) {
   document.querySelectorAll('.skill-card, .service-card').forEach(function (card) {
     card.addEventListener('pointermove', function (e) {
       var rect = card.getBoundingClientRect();

@@ -26,8 +26,6 @@
 </div>
 
 <div class="scroll-progress" id="scrollProgress"></div>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 
 <div class="preloader" id="preloader">
   <div class="pre-mono">AK<span>.</span></div>
@@ -35,12 +33,11 @@
 </div>
 
 <header class="nav" id="topnav">
-  <a href="#home" class="logo">AK<span>.</span></a>
+  <a href="#home" class="brand"><img src="assets/arun.jpg" alt="Arun Kumar"><span class="brand-name">Arun Kumar</span></a>
   <nav class="nav-links" id="navLinks">
     <a href="#home" class="nav-link active">Home</a>
     <a href="#about" class="nav-link">About</a>
     <a href="#skills" class="nav-link">Skills</a>
-    <a href="#work" class="nav-link">Work</a>
     <a href="#process" class="nav-link">Process</a>
     <a href="#education" class="nav-link">Education</a>
     <a href="#contact" class="nav-link">Contact</a>
@@ -60,8 +57,8 @@
         <p class="tagline">I design interfaces people love to touch.</p>
         <p class="hero-sub">Self-taught designer-developer from Lucknow, India. I craft pixel-perfect, animation-rich UI components and web experiences — designed and coded entirely by hand, mobile-first.</p>
         <div class="hero-btns">
-          <a href="#work" class="btn btn-primary">View My Work <i class="fa-solid fa-arrow-down"></i></a>
-          <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+          <a href="#contact" class="btn btn-primary">Let's Talk <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="assets/Arun-Kumar-Resume.pdf" class="btn btn-ghost" download><i class="fa-solid fa-download"></i> Download Résumé</a>
         </div>
         <div class="hero-socials">
           <a href="https://github.com/akc251002lko" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -73,10 +70,7 @@
       <div class="hero-photo reveal">
         <div class="photo-frame">
           <img src="assets/arun.jpg" alt="Arun Kumar — UI/UX Designer and Frontend Developer">
-          <div class="photo-ring"></div>
         </div>
-        <div class="photo-chip chip-a"><i class="fa-solid fa-pen-nib"></i> UI/UX Design</div>
-        <div class="photo-chip chip-b"><i class="fa-solid fa-code"></i> Frontend Dev</div>
       </div>
     </div>
     <div class="stats reveal">
@@ -86,13 +80,6 @@
       <div class="stat"><div class="stat-num"><span class="count" data-target="500">0</span>+</div><div class="stat-label">Hours of Design Practice</div></div>
     </div>
   </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>UI Design</span><i class="fa-solid fa-star"></i><span>UX Design</span><i class="fa-solid fa-star"></i><span>Frontend Development</span><i class="fa-solid fa-star"></i><span>Micro-Interactions</span><i class="fa-solid fa-star"></i><span>Motion Design</span><i class="fa-solid fa-star"></i><span>Design Systems</span><i class="fa-solid fa-star"></i><span>Mobile-First</span><i class="fa-solid fa-star"></i><span>Figma</span><i class="fa-solid fa-star"></i>
-      <span>UI Design</span><i class="fa-solid fa-star"></i><span>UX Design</span><i class="fa-solid fa-star"></i><span>Frontend Development</span><i class="fa-solid fa-star"></i><span>Micro-Interactions</span><i class="fa-solid fa-star"></i><span>Motion Design</span><i class="fa-solid fa-star"></i><span>Design Systems</span><i class="fa-solid fa-star"></i><span>Mobile-First</span><i class="fa-solid fa-star"></i><span>Figma</span><i class="fa-solid fa-star"></i>
-    </div>
-  </div>
 
   <section class="section" id="about">
     <div class="sec-head reveal">
@@ -183,70 +170,6 @@
     </div>
   </section>
 
-  <section class="section" id="work">
-    <div class="sec-head reveal">
-      <div class="sec-tag">Selected Work</div>
-      <h2>Real projects. <span class="grad">Tap them — they work.</span></h2>
-      <p class="sec-sub">Every demo below is a real, working interface built by hand — no mock-ups, no screenshots of other people's work.</p>
-    </div>
-    <div class="work-grid">
-      <article class="work-card reveal">
-        <div class="work-thumb thumb-login"><i class="fa-solid fa-right-to-bracket"></i></div>
-        <div class="work-body">
-          <div class="work-tags"><span>Collection</span><span>50 designs</span></div>
-          <h3>Login &amp; Auth Forms</h3>
-          <p>Glass, neon, 3D and animated sign-in experiences — the most-loved category of the 500-project series.</p>
-          <div class="work-btns"><a class="btn btn-small btn-primary" href="demos/glass-login/index.html" target="_blank" rel="noopener">Live Demo</a><a class="btn btn-small btn-ghost" href="https://github.com/akc251002lko" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-      </article>
-      <article class="work-card reveal">
-        <div class="work-thumb thumb-adv"><i class="fa-solid fa-bolt"></i></div>
-        <div class="work-body">
-          <div class="work-tags"><span>Advanced Series</span><span>750 pieces</span></div>
-          <h3>Advanced Micro-Interactions</h3>
-          <p>Magnetic buttons, morphing menus, liquid toggles and 3D galleries — design pushed to its animated limit.</p>
-          <div class="work-btns"><a class="btn btn-small btn-primary" href="demos/magnetic-button/index.html" target="_blank" rel="noopener">Live Demo</a><a class="btn btn-small btn-ghost" href="https://github.com/akc251002lko" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-      </article>
-      <article class="work-card reveal">
-        <div class="work-thumb thumb-nav"><i class="fa-solid fa-bars-staggered"></i></div>
-        <div class="work-body">
-          <div class="work-tags"><span>Systems</span><span>100+ designs</span></div>
-          <h3>Navigation &amp; Sidebars</h3>
-          <p>From collapsible pill sidebars to kaleidoscope menus — navigation that feels like a product feature, not a list.</p>
-          <div class="work-btns"><a class="btn btn-small btn-primary" href="demos/pill-sidebar/index.html" target="_blank" rel="noopener">Live Demo</a><a class="btn btn-small btn-ghost" href="https://github.com/akc251002lko" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-      </article>
-      <article class="work-card reveal">
-        <div class="work-thumb thumb-tools"><i class="fa-solid fa-calculator"></i></div>
-        <div class="work-body">
-          <div class="work-tags"><span>Working Tools</span><span>50 tools</span></div>
-          <h3>Calculators, Clocks &amp; Tools</h3>
-          <p>Fully working tools with real logic and real math — not pictures of tools. Calculators, clocks, converters.</p>
-          <div class="work-btns"><a class="btn btn-small btn-primary" href="demos/neon-calculator/index.html" target="_blank" rel="noopener">Live Demo</a><a class="btn btn-small btn-ghost" href="https://github.com/akc251002lko" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-      </article>
-      <article class="work-card reveal">
-        <div class="work-thumb thumb-variety"><i class="fa-solid fa-palette"></i></div>
-        <div class="work-body">
-          <div class="work-tags"><span>Variety Series</span><span>New</span></div>
-          <h3>The Variety Series</h3>
-          <p>One category, fifty completely different art directions — clay, blueprint, stained glass, steampunk, sakura, brutalist. Proof of range.</p>
-          <div class="work-btns"><a class="btn btn-small btn-primary" href="demos/lantern-menu/index.html" target="_blank" rel="noopener">Live Demo</a><a class="btn btn-small btn-ghost" href="demos/clay-button/index.html" target="_blank" rel="noopener">More</a></div>
-        </div>
-      </article>
-      <article class="work-card reveal">
-        <div class="work-thumb thumb-dash"><i class="fa-solid fa-table-columns"></i></div>
-        <div class="work-body">
-          <div class="work-tags"><span>UI Systems</span><span>150+ pieces</span></div>
-          <h3>Cards, Dashboards &amp; Product UI</h3>
-          <p>Data-dense panels and product cards with real visual hierarchy — information that reads at a glance.</p>
-          <div class="work-btns"><a class="btn btn-small btn-primary" href="https://github.com/akc251002lko" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <section class="section" id="process">
     <div class="sec-head reveal">
       <div class="sec-tag">Process</div>
@@ -269,7 +192,7 @@
       <div class="t-item">
         <div class="t-dot"></div>
         <div class="t-card">
-          <div class="t-date">2025 — Present</div>
+          <div class="t-date">2026 — Present</div>
           <h3>ITI — Electrician Trade (1st Year)</h3>
           <p>Hands-on technical training: wiring, machines and electrical systems — formal technical education alongside self-taught design.</p>
         </div>
@@ -336,7 +259,7 @@
 </main>
 
 <footer>
-  <a href="#home" class="logo">AK<span>.</span></a>
+  <a href="#home" class="brand"><img src="assets/arun.jpg" alt="Arun Kumar"><span class="brand-name">Arun Kumar</span></a>
   <p>© 2026 Arun Kumar · Designed &amp; hand-coded by Arun Kumar</p>
   <p class="foot-sub">Lucknow, Uttar Pradesh, India · Working worldwide</p>
 </footer>
