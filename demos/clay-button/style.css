@@ -1,0 +1,198 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: #f3d7bf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(145deg, #f7e0c8 0%, #f3d3b8 55%, #eecfae 100%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(6px);
+}
+
+.blob-a {
+  width: 300px;
+  height: 300px;
+  top: -110px;
+  right: -90px;
+  background: radial-gradient(circle at 35% 35%, #fbeed9, #f0cda6);
+  opacity: 0.8;
+}
+
+.blob-b {
+  width: 240px;
+  height: 240px;
+  bottom: -90px;
+  left: -70px;
+  background: radial-gradient(circle at 35% 35%, #f9e3cd, #eac49c);
+  opacity: 0.75;
+}
+
+.blob-c {
+  width: 130px;
+  height: 130px;
+  top: 16%;
+  left: 8%;
+  background: radial-gradient(circle at 35% 35%, #fdf3e3, #f2d2ab);
+  opacity: 0.6;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.puff-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.burst-bit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.puff {
+  position: relative;
+  z-index: 2;
+  width: 168px;
+  height: 84px;
+  border: none;
+  cursor: pointer;
+  border-radius: 60px;
+  background: linear-gradient(145deg, #f9e2c9, #eec39f);
+  color: #c97e4e;
+  box-shadow:
+    10px 12px 24px rgba(190, 130, 80, 0.45),
+    -8px -10px 20px rgba(255, 246, 232, 0.9),
+    inset 3px 3px 6px rgba(255, 250, 240, 0.85),
+    inset -5px -6px 10px rgba(196, 132, 82, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.puff.done {
+  color: #4d9a72;
+  background: linear-gradient(145deg, #d9f0dd, #b7dfc2);
+  box-shadow:
+    10px 12px 24px rgba(110, 160, 125, 0.4),
+    -8px -10px 20px rgba(255, 255, 255, 0.9),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.85),
+    inset -5px -6px 10px rgba(110, 165, 128, 0.3);
+}
+
+.puff-shadow {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 34px;
+  width: 150px;
+  height: 26px;
+  margin-left: -75px;
+  border-radius: 50%;
+  background: rgba(178, 118, 70, 0.35);
+  filter: blur(10px);
+  will-change: transform, opacity;
+}
+
+.puff-face {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.puff-face svg {
+  position: absolute;
+  inset: 0;
+  width: 44px;
+  height: 44px;
+}
+
+.icon-dot {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.icon-tick {
+  opacity: 0;
+}
+
+.icon-tick path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+}
+
+.puff.done .icon-dot {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.puff.done .icon-tick {
+  opacity: 1;
+}
+
+.puff.done .icon-tick path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.45s ease 0.1s;
+}
+
+@keyframes popSettle {
+  0% { transform: scale(1.45); }
+  45% { transform: scale(0.88); }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.puff.popped {
+  animation: popSettle 0.55s ease forwards;
+}
