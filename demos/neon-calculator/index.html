@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neumorphic Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg">
+  <span class="blob one"></span>
+  <span class="blob two"></span>
+</div>
+
+<main class="calc">
+  <div class="display" id="display">0</div>
+
+  <div class="keys">
+    <button type="button" class="key soft" data-action="clear">C</button>
+    <button type="button" class="key soft" data-action="negate">±</button>
+    <button type="button" class="key soft" data-action="percent">%</button>
+    <button type="button" class="key op" data-op="divide">÷</button>
+
+    <button type="button" class="key" data-digit="7">7</button>
+    <button type="button" class="key" data-digit="8">8</button>
+    <button type="button" class="key" data-digit="9">9</button>
+    <button type="button" class="key op" data-op="multiply">×</button>
+
+    <button type="button" class="key" data-digit="4">4</button>
+    <button type="button" class="key" data-digit="5">5</button>
+    <button type="button" class="key" data-digit="6">6</button>
+    <button type="button" class="key op" data-op="subtract">−</button>
+
+    <button type="button" class="key" data-digit="1">1</button>
+    <button type="button" class="key" data-digit="2">2</button>
+    <button type="button" class="key" data-digit="3">3</button>
+    <button type="button" class="key op" data-op="add">+</button>
+
+    <button type="button" class="key wide" data-digit="0">0</button>
+    <button type="button" class="key" data-action="decimal">.</button>
+    <button type="button" class="key equals" data-action="equals">=</button>
+  </div>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
