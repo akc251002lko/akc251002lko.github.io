@@ -1,0 +1,229 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: #17130f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 0%, #241b12 0%, #17130f 60%);
+}
+
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+}
+
+.bg-glow-a {
+  width: 280px;
+  height: 280px;
+  top: -120px;
+  left: -80px;
+  background: rgba(255, 166, 66, 0.13);
+}
+
+.bg-glow-b {
+  width: 240px;
+  height: 240px;
+  bottom: -110px;
+  right: -70px;
+  background: rgba(255, 120, 60, 0.09);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.plate {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  height: 460px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #2b2119 0%, #1d1611 70%);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 190, 120, 0.08);
+}
+
+.trail-glow {
+  position: absolute;
+  left: -30px;
+  top: 0;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 176, 84, 0.32) 0%, rgba(255, 150, 60, 0.12) 45%, rgba(255, 150, 60, 0) 70%);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.plate-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(90% 60% at 85% 40%, rgba(255, 170, 80, 0.05), rgba(0, 0, 0, 0) 60%);
+}
+
+.rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 14px 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.12));
+  border-right: 1px solid rgba(255, 180, 110, 0.1);
+  touch-action: none;
+}
+
+.lantern {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a7663;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lantern-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 178, 84, 0.5) 0%, rgba(255, 160, 70, 0.16) 55%, rgba(255, 160, 70, 0) 72%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+
+.lantern-body {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 46% 46% 48% 48% / 56% 56% 44% 44%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #3a2d20, #2c2117);
+  box-shadow: inset 0 0 0 1px rgba(255, 190, 120, 0.12), inset 0 -8px 14px rgba(0, 0, 0, 0.35);
+  transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease, color 0.35s ease;
+}
+
+.lantern-body::before,
+.lantern-body::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(20, 14, 9, 0.55);
+}
+
+.lantern-body::before { top: 4px; }
+.lantern-body::after { bottom: 4px; }
+
+.lantern-body svg {
+  width: 25px;
+  height: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+.lantern.is-lit {
+  color: #ffd9a0;
+}
+
+.lantern.is-lit .lantern-halo {
+  opacity: 1;
+  transform: scale(1);
+  animation: flicker 2.6s ease-in-out infinite;
+}
+
+.lantern.is-lit .lantern-body {
+  background: radial-gradient(circle at 50% 42%, #ffe3ae 0%, #ffb84f 52%, #f08a2e 100%);
+  box-shadow:
+    0 0 22px rgba(255, 166, 66, 0.55),
+    inset 0 0 0 1px rgba(255, 230, 180, 0.65),
+    inset 0 -8px 14px rgba(190, 90, 20, 0.45);
+  transform: scale(1.08);
+}
+
+.lantern.is-near {
+  color: #c8a87e;
+}
+
+.lantern.is-near .lantern-body {
+  transform: scale(1.03);
+}
+
+.lantern-label {
+  position: absolute;
+  left: 74px;
+  top: 50%;
+  transform: translate(6px, -50%);
+  padding: 6px 13px;
+  border-radius: 20px;
+  background: rgba(46, 33, 21, 0.92);
+  box-shadow: inset 0 0 0 1px rgba(255, 190, 120, 0.25), 0 6px 16px rgba(0, 0, 0, 0.4);
+  color: #ffd9a0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.lantern.is-lit .lantern-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  42% { opacity: 0.82; }
+  58% { opacity: 0.95; }
+  74% { opacity: 0.86; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern.is-lit .lantern-halo {
+    animation: none;
+  }
+}
